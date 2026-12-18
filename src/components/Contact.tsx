@@ -6,6 +6,7 @@ import { monoLabel, secTitle } from "./styles";
 const links = [
   { key: "GitHub", ...site.github },
   { key: "LinkedIn", ...site.linkedin },
+  { key: "WhatsApp", ...site.whatsapp },
 ];
 
 export function Contact({ dict }: { dict: Dictionary }) {
@@ -27,19 +28,19 @@ export function Contact({ dict }: { dict: Dictionary }) {
           </a>
           <CopyEmailButton email={site.email} labels={contact} />
         </div>
-        <ul className="m-0 grid list-none grid-cols-2 p-0 max-[860px]:grid-cols-1">
+        <ul className="m-0 grid list-none grid-cols-3 p-0 max-[1100px]:grid-cols-1">
           {links.map((link) => (
             <li
               key={link.key}
-              className="not-first:border-l not-first:border-border max-[860px]:not-first:border-t max-[860px]:not-first:border-l-0"
+              className="not-first:border-l not-first:border-border max-[1100px]:not-first:border-t max-[1100px]:not-first:border-l-0"
             >
               <a
                 href={link.href}
                 target="_blank"
                 rel="noopener"
-                className="group grid grid-cols-[120px_minmax(0,1fr)_auto] items-center gap-4 px-5 py-6 no-underline transition-colors duration-150 ease-telemetry hover:bg-surface max-[860px]:grid-cols-[minmax(0,1fr)_auto] max-[860px]:px-0 max-[860px]:py-5"
+                className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 py-6 no-underline transition-colors duration-150 ease-telemetry hover:bg-surface max-[860px]:px-0 max-[860px]:py-5"
               >
-                <span className={`${monoLabel} max-[860px]:col-span-full`}>{link.key}</span>
+                <span className={`${monoLabel} col-span-full`}>{link.key}</span>
                 <span className="text-lg font-medium wrap-anywhere">{link.label}</span>
                 <span
                   aria-hidden="true"

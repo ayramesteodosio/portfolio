@@ -36,6 +36,7 @@ test("e-mail e links", () => {
   for (const [name, href] of [
     ["GitHub", site.github.href],
     ["LinkedIn", site.linkedin.href],
+    ["WhatsApp", "https://wa.me/5582996044677"],
   ]) {
     const link = screen.getByRole("link", { name: new RegExp(name) });
     expect(link).toHaveAttribute("href", href);

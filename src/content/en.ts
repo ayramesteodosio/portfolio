@@ -162,7 +162,7 @@ export const en: Dictionary = {
   },
   stack: { daily: "Day to day", also: "Also" },
   contact: {
-    lead: "For projects, roles or a good conversation about code, email is the shortest way.",
+    lead: "For projects, roles or a good conversation about code, reach me by email or on WhatsApp.",
     copy: "Copy",
     copied: "Copied",
     toast: "Email copied",

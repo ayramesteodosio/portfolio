@@ -10,6 +10,7 @@ export const site = {
     href: "https://www.linkedin.com/in/ayrames-pereira/",
     label: "linkedin.com/in/ayrames-pereira",
   },
+  whatsapp: { href: "https://wa.me/5582996044677", label: "+55 (82) 99604-4677" },
   stack: {
     daily: ["React", "TypeScript", "Next.js"],
     also: ["Ruby on Rails", "Go", "Rust", "Python"],
