@@ -14,13 +14,31 @@ test("Experiência em português", () => {
   expect(section).toHaveTextContent("Desenvolvedor Full Stack Júnior");
   expect(section).toHaveTextContent("04/2025 a 11/2026");
   const terms = within(section).getAllByRole("term").map((el) => el.textContent);
-  expect(terms).toEqual(["Produtos", "Commits", "Arquivos de teste", "Tempo"]);
+  expect(terms).toEqual([
+    "Telas",
+    "Plataformas",
+    "Arquivos de teste",
+    "Idiomas",
+    "Produtos",
+    "Commits",
+    "Arquivos de teste",
+    "Tempo",
+  ]);
   const items = within(section).getAllByRole("listitem");
   expect(items).toHaveLength(experience.items.length);
   expect(within(items[0]).getByRole("heading", { level: 4, name: "Plataforma de crédito" })).toBeInTheDocument();
   expect(items[0]).toHaveTextContent("86% dos commits");
   expect(items[0]).toHaveTextContent("11/2025 a 04/2026");
   for (const tag of experience.items[0].stack) expect(within(items[0]).getByText(tag)).toBeInTheDocument();
+});
+
+test("TourGuide vem antes da Inovaxio, como projeto com amigos", () => {
+  render(<Experience dict={pt} />);
+  const companies = screen.getAllByRole("heading", { level: 3 }).map((el) => el.textContent);
+  expect(companies).toEqual(["TourGuide", "Inovaxio"]);
+  const section = screen.getByRole("region", { name: "Experiência" });
+  expect(section).toHaveTextContent("09/2026 até hoje");
+  expect(section).toHaveTextContent("criado com um grupo de amigos");
 });
 
 test("Experience em inglês", () => {

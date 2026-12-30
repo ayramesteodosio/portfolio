@@ -3,7 +3,7 @@ import type { StaticImageData } from "next/image";
 export type Locale = "pt" | "en";
 export type SectionKey = "top" | "about" | "experience" | "projects" | "stack" | "contact";
 export type StatusKind = "public" | "running" | "design";
-export type ProjectSlug = "prumo" | "mouse-bridge" | "dualsense" | "bot-passagens";
+export type ProjectSlug = "tourguide" | "prumo" | "mouse-bridge" | "dualsense" | "bot-passagens";
 export type ExperienceSlug = "credito" | "entregas" | "pagamentos" | "renegociacao" | "crm" | "site" | "transmissoes";
 export type SiteImage = { src: StaticImageData | string; width: number; height: number };
 
@@ -17,6 +17,7 @@ export type Project = {
   status: StatusKind;
   media: ProjectMedia;
   repo?: string;
+  site?: string;
 };
 
 export type ProjectText = {
@@ -30,6 +31,7 @@ export type ProjectText = {
   detailsLabel: string;
   mediaLabel: string;
   repoLabel?: string;
+  siteLabel?: string;
 };
 
 export type ExperienceItem = {
@@ -41,6 +43,14 @@ export type ExperienceText = {
   name: string;
   text: string;
   period: string;
+};
+
+export type ExperienceHeader = {
+  company: string;
+  role: string;
+  period: string;
+  lead: string;
+  facts: { term: string; value: string }[];
 };
 
 export type Dictionary = {
@@ -67,12 +77,8 @@ export type Dictionary = {
     offTrackLabel: string;
     offTrack: string;
   };
-  experience: {
-    company: string;
-    role: string;
-    period: string;
-    lead: string;
-    facts: { term: string; value: string }[];
+  experience: ExperienceHeader & {
+    current: ExperienceHeader;
     items: Record<ExperienceSlug, ExperienceText>;
     practicesLabel: string;
     practices: string;

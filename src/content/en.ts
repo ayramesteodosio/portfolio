@@ -40,6 +40,18 @@ export const en: Dictionary = {
     offTrack: "race Sundays cheering for Max and Charles, and a game backlog that never ends.",
   },
   experience: {
+    current: {
+      company: "TourGuide",
+      role: "Full Stack Developer",
+      period: "Sep 2026 to present",
+      lead: "A marketplace for tours with local guides and agencies, created with a group of friends. My part is the code: the Android, iOS and web app, the Rails API and the database.",
+      facts: [
+        { term: "Screens", value: "70+" },
+        { term: "Platforms", value: "3" },
+        { term: "Test files", value: "450" },
+        { term: "Languages", value: "3" },
+      ],
+    },
     company: "Inovaxio",
     role: "Junior Full Stack Developer",
     period: "Apr 2025 to Nov 2026",
@@ -94,6 +106,23 @@ export const en: Dictionary = {
     legend: { public: "Public", running: "Running or in testing", design: "In design" },
     columns: { pos: "Pos", project: "Project", stack: "Stack", status: "Status" },
     items: {
+      tourguide: {
+        name: "TourGuide",
+        summary:
+          "A marketplace for tours with local guides and agencies: people find one on the map, book it and pay in one place.",
+        status: "Live",
+        statusDetail: "in three languages",
+        statusShort: "Live, in three languages",
+        lead: {
+          strong: "From app to API",
+          rest: ": I built the Android, iOS and web screens and the Rails back end, with bookings, payments and real-time messaging.",
+        },
+        note: "A project with friends, where my part is the code. Travelers book, and partners manage their schedule, team and payouts, all in the same app.",
+        detailsLabel: "TourGuide details",
+        mediaLabel:
+          "TourGuide home page with a search by destination, date and people over an aerial photo of a beach",
+        siteLabel: "Open TourGuide",
+      },
       prumo: {
         name: "Prumo",
         summary:
@@ -147,12 +176,12 @@ export const en: Dictionary = {
         name: "Flight deals bot",
         summary:
           "Telegram bot that watches flight prices out of Maceió and alerts me when a deal shows up.",
-        status: "Running on my PC",
-        statusDetail: "as a service",
-        statusShort: "Running on my PC",
+        status: "In testing",
+        statusDetail: "before going live",
+        statusShort: "In testing",
         lead: {
-          strong: "Watches Santiago in December 2026",
-          rest: ", 5 to 10 nights, and alerts me when the round trip drops below R$ 1,800.",
+          strong: "Sample search",
+          rest: ": Santiago in December 2026, 5 to 10 nights, with an alert when the round trip drops below R$ 1,800.",
         },
         note: "Aviasales to pick the dates, Google Flights to confirm the price.",
         detailsLabel: "Flight deals bot details",

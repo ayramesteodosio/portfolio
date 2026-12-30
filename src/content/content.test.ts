@@ -51,6 +51,13 @@ describe.each([
   });
 });
 
+test("projetos com site têm rótulo do link", () => {
+  for (const project of projects.filter((p) => p.site)) {
+    expect(pt.projects.items[project.slug].siteLabel).toBeTruthy();
+    expect(en.projects.items[project.slug].siteLabel).toBeTruthy();
+  }
+});
+
 test("nenhum texto tem travessão", () => {
   for (const text of [...strings(pt), ...strings(en), ...strings(site)]) {
     expect(text).not.toMatch(/[—–]/);

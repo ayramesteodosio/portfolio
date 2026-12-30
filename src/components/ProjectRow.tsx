@@ -103,6 +103,14 @@ export function ProjectRow({ project, text, index, locale, defaultOpen }: Props)
                 {text.lead.rest}
               </p>
               <p className="mt-0 mb-[18px] max-w-[42ch] text-muted">{text.note}</p>
+              {project.site && (
+                <a href={project.site} target="_blank" rel="noopener" className={textLink}>
+                  {text.siteLabel}
+                  <span aria-hidden="true" className="font-mono">
+                    ↗
+                  </span>
+                </a>
+              )}
               {project.repo && (
                 <a href={project.repo} target="_blank" rel="noopener" className={textLink}>
                   {text.repoLabel}

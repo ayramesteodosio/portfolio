@@ -1,6 +1,32 @@
 import { experience } from "@/content/experience";
-import type { Dictionary } from "@/content/types";
+import type { Dictionary, ExperienceHeader } from "@/content/types";
 import { chip, monoLabel, secTitle } from "./styles";
+
+function CompanyHeader({ text }: { text: ExperienceHeader }) {
+  return (
+    <>
+      <p className={`${monoLabel} m-0`}>{text.period}</p>
+      <h3 className="stretch-wide mt-3 mb-0 font-display text-[clamp(28px,2.6vw,38px)] leading-[1.1] font-[640] tracking-[-0.02em]">
+        {text.company}
+      </h3>
+      <p className="mt-1.5 mb-0 text-lg leading-[1.4] font-medium text-muted">{text.role}</p>
+      <p className="mt-7 mb-[44px] max-w-[36em] text-[clamp(19px,1.6vw,22px)] leading-[1.5] tracking-[-0.005em]">
+        {text.lead}
+      </p>
+      <dl className="m-0 grid grid-cols-4 border-t border-rule-strong max-[1100px]:grid-cols-2 max-[860px]:grid-cols-1">
+        {text.facts.map((fact) => (
+          <div
+            key={fact.term}
+            className="pt-[18px] pr-6 not-first:border-l not-first:border-border not-first:pl-6 max-[1100px]:pb-4 max-[1100px]:[&:nth-child(3)]:border-l-0 max-[1100px]:[&:nth-child(3)]:pl-0 max-[860px]:border-b max-[860px]:border-border max-[860px]:px-0 max-[860px]:py-4 max-[860px]:not-first:border-l-0 max-[860px]:not-first:pl-0"
+          >
+            <dt className={monoLabel}>{fact.term}</dt>
+            <dd className="mt-2 mb-0 ml-0 font-display text-[26px] leading-[1.2] font-[620] tabular-nums">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
 
 export function Experience({ dict }: { dict: Dictionary }) {
   const { experience: text, sections } = dict;
@@ -12,25 +38,10 @@ export function Experience({ dict }: { dict: Dictionary }) {
           {sections.experience.title}
         </h2>
         <div>
-          <p className={`${monoLabel} m-0`}>{text.period}</p>
-          <h3 className="stretch-wide mt-3 mb-0 font-display text-[clamp(28px,2.6vw,38px)] leading-[1.1] font-[640] tracking-[-0.02em]">
-            {text.company}
-          </h3>
-          <p className="mt-1.5 mb-0 text-lg leading-[1.4] font-medium text-muted">{text.role}</p>
-          <p className="mt-7 mb-[44px] max-w-[36em] text-[clamp(19px,1.6vw,22px)] leading-[1.5] tracking-[-0.005em]">
-            {text.lead}
-          </p>
-          <dl className="m-0 grid grid-cols-4 border-t border-rule-strong max-[1100px]:grid-cols-2 max-[860px]:grid-cols-1">
-            {text.facts.map((fact) => (
-              <div
-                key={fact.term}
-                className="pt-[18px] pr-6 not-first:border-l not-first:border-border not-first:pl-6 max-[1100px]:pb-4 max-[1100px]:[&:nth-child(3)]:border-l-0 max-[1100px]:[&:nth-child(3)]:pl-0 max-[860px]:border-b max-[860px]:border-border max-[860px]:px-0 max-[860px]:py-4 max-[860px]:not-first:border-l-0 max-[860px]:not-first:pl-0"
-              >
-                <dt className={monoLabel}>{fact.term}</dt>
-                <dd className="mt-2 mb-0 ml-0 font-display text-[26px] leading-[1.2] font-[620] tabular-nums">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <CompanyHeader text={text.current} />
+          <div className="mt-[72px] max-[860px]:mt-14">
+            <CompanyHeader text={text} />
+          </div>
           <ol className="mt-12 mb-0 list-none border-t border-rule-strong p-0">
             {experience.items.map((item, index) => {
               const itemText = text.items[item.slug];

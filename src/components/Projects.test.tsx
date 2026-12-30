@@ -11,7 +11,7 @@ function rows() {
 
 test("só a primeira linha começa aberta", () => {
   render(<Projects dict={pt} locale="pt" />);
-  expect(rows().map((r) => r.getAttribute("aria-expanded"))).toEqual(["true", "false", "false", "false"]);
+  expect(rows().map((r) => r.getAttribute("aria-expanded"))).toEqual(["true", "false", "false", "false", "false"]);
 });
 
 test("abrir uma linha não fecha as outras", async () => {
@@ -25,9 +25,9 @@ test("painel fechado fica fora do foco", async () => {
   const { container } = render(<Projects dict={pt} locale="pt" />);
   const panel = container.querySelector("#d-mouse-bridge");
   expect(panel).toHaveAttribute("inert");
-  await userEvent.click(rows()[1]);
+  await userEvent.click(rows()[2]);
   expect(panel).not.toHaveAttribute("inert");
-  expect(rows()[1]).toHaveAttribute("aria-controls", "d-mouse-bridge");
+  expect(rows()[2]).toHaveAttribute("aria-controls", "d-mouse-bridge");
 });
 
 test("painel tem nome acessível", () => {
@@ -46,6 +46,18 @@ test("link do repositório do Painel do DualSense", () => {
   render(<Projects dict={pt} locale="pt" />);
   const link = screen.getByRole("link", { name: /Ver no GitHub/ });
   expect(link).toHaveAttribute("href", "https://github.com/ayramesteodosio/dualsense-painel");
+  expect(link).toHaveAttribute("target", "_blank");
+  expect(link).toHaveAttribute("rel", "noopener");
+});
+
+test.each([
+  ["pt", pt, "Abrir o TourGuide"],
+  ["en", en, "Open TourGuide"],
+] as const)("TourGuide é o primeiro projeto e tem link para o site, em %s", (locale, dict, label) => {
+  render(<Projects dict={dict} locale={locale} />);
+  expect(within(rows()[0]).getByText("TourGuide")).toBeInTheDocument();
+  const link = screen.getByRole("link", { name: new RegExp(label) });
+  expect(link).toHaveAttribute("href", "https://www.tourguide-hub.com");
   expect(link).toHaveAttribute("target", "_blank");
   expect(link).toHaveAttribute("rel", "noopener");
 });
@@ -71,5 +83,5 @@ test("seção com título e âncora do idioma", () => {
 
 test("em inglês, o bot vira Flight deals bot", () => {
   render(<Projects dict={en} locale="en" />);
-  expect(within(rows()[3]).getByText("Flight deals bot")).toBeInTheDocument();
+  expect(within(rows()[4]).getByText("Flight deals bot")).toBeInTheDocument();
 });

@@ -42,6 +42,18 @@ export const pt: Dictionary = {
       "domingo de corrida, torcendo pelo Max e pelo Charles, e uma fila de jogos que nunca acaba.",
   },
   experience: {
+    current: {
+      company: "TourGuide",
+      role: "Desenvolvedor Full Stack",
+      period: "09/2026 até hoje",
+      lead: "Marketplace de passeios com guias e agências locais, criado com um grupo de amigos. A minha parte é o código: o app para Android, iOS e web, a API em Rails e o banco de dados.",
+      facts: [
+        { term: "Telas", value: "70+" },
+        { term: "Plataformas", value: "3" },
+        { term: "Arquivos de teste", value: "450" },
+        { term: "Idiomas", value: "3" },
+      ],
+    },
     company: "Inovaxio",
     role: "Desenvolvedor Full Stack Júnior",
     period: "04/2025 a 11/2026",
@@ -96,6 +108,23 @@ export const pt: Dictionary = {
     legend: { public: "Público", running: "Rodando ou em testes", design: "Em design" },
     columns: { pos: "Pos", project: "Projeto", stack: "Stack", status: "Status" },
     items: {
+      tourguide: {
+        name: "TourGuide",
+        summary:
+          "Marketplace de passeios com guias e agências locais: a pessoa encontra no mapa, reserva e paga em um só lugar.",
+        status: "No ar",
+        statusDetail: "em três idiomas",
+        statusShort: "No ar, em três idiomas",
+        lead: {
+          strong: "Do app à API",
+          rest: ": fiz as telas para Android, iOS e web e o back-end em Rails, com reservas, pagamentos e mensagens em tempo real.",
+        },
+        note: "Projeto com amigos, em que a minha parte é o código. Turistas reservam, parceiros cuidam da agenda, da equipe e dos repasses, tudo no mesmo app.",
+        detailsLabel: "Detalhes do TourGuide",
+        mediaLabel:
+          "Página inicial do TourGuide com a busca por destino, data e pessoas sobre a foto de uma praia vista de cima",
+        siteLabel: "Abrir o TourGuide",
+      },
       prumo: {
         name: "Prumo",
         summary:
@@ -149,12 +178,12 @@ export const pt: Dictionary = {
         name: "Bot de passagens",
         summary:
           "Bot de Telegram que vigia preços de voos saindo de Maceió e avisa quando aparece promoção.",
-        status: "Rodando no PC",
-        statusDetail: "como serviço",
-        statusShort: "Rodando no PC",
+        status: "Em testes",
+        statusDetail: "antes de ir ao ar",
+        statusShort: "Em testes",
         lead: {
-          strong: "Vigia Santiago em dezembro de 2026",
-          rest: ", de 5 a 10 noites, e avisa quando a ida e volta fica abaixo de R$ 1.800.",
+          strong: "Exemplo de busca",
+          rest: ": Santiago em dezembro de 2026, de 5 a 10 noites, com aviso quando a ida e volta fica abaixo de R$ 1.800.",
         },
         note: "Aviasales para escolher as datas, Google Flights para confirmar o preço.",
         detailsLabel: "Detalhes do bot de passagens",

@@ -2,7 +2,7 @@ import type { ExperienceItem } from "./types";
 
 export const experience: { items: readonly ExperienceItem[] } = {
   items: [
-    { slug: "credito", stack: ["Next.js", "TanStack Query", "Zod", "Recharts"] },
+    { slug: "credito", stack: ["Next.js", "Mantine", "Recharts", "Vitest"] },
     { slug: "entregas", stack: ["React", "Redux Toolkit", "Firebase"] },
     { slug: "pagamentos", stack: ["Next.js", "Mantine", "Ruby on Rails", "Sidekiq", "Vitest"] },
     { slug: "renegociacao", stack: ["Ruby on Rails", "Grape", "Sidekiq", "MySQL", "RSpec", "React"] },
