@@ -29,7 +29,7 @@ jobs:
       - run: npm test -- --run
       - run: npm run build
         env:
-          NEXT_PUBLIC_SITE_URL: https://ayrames.com.br
+          NEXT_PUBLIC_SITE_URL: https://www.ayrames.com.br
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out

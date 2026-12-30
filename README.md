@@ -4,7 +4,7 @@ Site pessoal de portfólio, em uma página só, em português (`/pt/`) e inglês
 
 Feito com Next.js, React, TypeScript e Tailwind CSS, exportado como site estático.
 
-Publicado em https://ayrames.com.br/
+Publicado em https://www.ayrames.com.br/
 
 ## Requisitos
 
