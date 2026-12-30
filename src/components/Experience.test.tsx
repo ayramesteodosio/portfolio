@@ -32,13 +32,13 @@ test("Experiência em português", () => {
   for (const tag of experience.items[0].stack) expect(within(items[0]).getByText(tag)).toBeInTheDocument();
 });
 
-test("TourGuide vem antes da Inovaxio, como trabalho em equipe", () => {
+test("TourGuide vem antes da Inovaxio, como projeto com amigos", () => {
   render(<Experience dict={pt} />);
   const companies = screen.getAllByRole("heading", { level: 3 }).map((el) => el.textContent);
   expect(companies).toEqual(["TourGuide", "Inovaxio"]);
   const section = screen.getByRole("region", { name: "Experiência" });
   expect(section).toHaveTextContent("09/2026 até hoje");
-  expect(section).toHaveTextContent("construído em equipe");
+  expect(section).toHaveTextContent("criado com um grupo de amigos");
 });
 
 test("Experience em inglês", () => {

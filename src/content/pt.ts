@@ -46,7 +46,7 @@ export const pt: Dictionary = {
       company: "TourGuide",
       role: "Desenvolvedor Full Stack",
       period: "09/2026 até hoje",
-      lead: "Marketplace de passeios com guias e agências locais, construído em equipe e já no ar. Sou responsável pelo código: o app para Android, iOS e web, a API em Rails e o banco de dados.",
+      lead: "Marketplace de passeios com guias e agências locais, criado com um grupo de amigos. A minha parte é o código: o app para Android, iOS e web, a API em Rails e o banco de dados.",
       facts: [
         { term: "Telas", value: "70+" },
         { term: "Plataformas", value: "3" },
@@ -119,7 +119,7 @@ export const pt: Dictionary = {
           strong: "Do app à API",
           rest: ": fiz as telas para Android, iOS e web e o back-end em Rails, com reservas, pagamentos e mensagens em tempo real.",
         },
-        note: "Construído em equipe, com o código sob minha responsabilidade. Turistas reservam, parceiros cuidam da agenda, da equipe e dos repasses, tudo no mesmo app.",
+        note: "Projeto com amigos, em que a minha parte é o código. Turistas reservam, parceiros cuidam da agenda, da equipe e dos repasses, tudo no mesmo app.",
         detailsLabel: "Detalhes do TourGuide",
         mediaLabel:
           "Página inicial do TourGuide com a busca por destino, data e pessoas sobre a foto de uma praia vista de cima",
