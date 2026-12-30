@@ -44,7 +44,7 @@ export const en: Dictionary = {
       company: "TourGuide",
       role: "Full Stack Developer",
       period: "Sep 2026 to present",
-      lead: "A marketplace for tours with local guides and agencies, created with a group of friends. My part is the code: the Android, iOS and web app, the Rails API and the database.",
+      lead: "A marketplace for tours with local guides and agencies, built as a team and already live. I am responsible for the code: the Android, iOS and web app, the Rails API and the database.",
       facts: [
         { term: "Screens", value: "70+" },
         { term: "Platforms", value: "3" },
@@ -117,7 +117,7 @@ export const en: Dictionary = {
           strong: "From app to API",
           rest: ": I built the Android, iOS and web screens and the Rails back end, with bookings, payments and real-time messaging.",
         },
-        note: "A project with friends, where my part is the code. Travelers book, and partners manage their schedule, team and payouts, all in the same app.",
+        note: "Built as a team, with the code under my responsibility. Travelers book, and partners manage their schedule, team and payouts, all in the same app.",
         detailsLabel: "TourGuide details",
         mediaLabel:
           "TourGuide home page with a search by destination, date and people over an aerial photo of a beach",
